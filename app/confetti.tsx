@@ -13,10 +13,8 @@ export default function Confetti() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
+    // Sem `size`, o componente renderiza null: nada de confetti.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const update = () =>
       setSize({ width: window.innerWidth, height: window.innerHeight });
     update();
