@@ -5,20 +5,13 @@ export const revalidate = 60;
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
-// Erro proposital de ESLint (no-explicit-any) para testar o CI.
-const FETCH_TIMEOUT_MS: any = 5000;
-
-// Erro proposital de Prettier (aspas simples e espaçamento) para testar o CI.
-const   PAGE_TITLE = 'TabNews em construção'
-
-
 async function getTotalConteudos(): Promise<number | null> {
   try {
     const res = await fetch(
       `${TABNEWS_URL}/api/v1/contents?per_page=1&strategy=new`,
       {
         next: { revalidate: 60 },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        signal: AbortSignal.timeout(5000),
       },
     );
     if (!res.ok) return null;
@@ -33,7 +26,7 @@ export default async function Home() {
   const total = await getTotalConteudos();
 
   return (
-    <main className="container" title={PAGE_TITLE}>
+    <main className="container">
       <Confetti />
       <p className="badge">🚧 Em Construção</p>
       <h1>
