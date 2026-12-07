@@ -28,7 +28,7 @@ export default async function Home() {
   return (
     <main className="container">
       <Confetti />
-      <p className="badge">🚧 Em Breve</p>
+      <p className="badge">🚧 Em Construção</p>
       <h1>
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
