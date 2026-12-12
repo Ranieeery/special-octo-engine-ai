@@ -7,6 +7,7 @@ import type { TestProject } from "vitest/node";
 declare module "vitest" {
   export interface ProvidedContext {
     baseUrl: string;
+    databaseUrl: string;
   }
 }
 
@@ -59,6 +60,12 @@ async function stopServer(server: ChildProcess) {
 }
 
 export default async function setup(project: TestProject) {
+  // next build/start não leem o .env.development. Variáveis já definidas no
+  // ambiente têm prioridade sobre o arquivo.
+  process.loadEnvFile(".env.development");
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) throw new Error("DATABASE_URL não está definida.");
+
   const [code] = await once(runNext(["build"]), "exit");
   if (code !== 0) throw new Error("O build falhou.");
 
@@ -74,6 +81,7 @@ export default async function setup(project: TestProject) {
   }
 
   project.provide("baseUrl", baseUrl);
+  project.provide("databaseUrl", databaseUrl);
 
   return () => stopServer(server);
 }
