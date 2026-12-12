@@ -40,11 +40,6 @@ describe("GET /api/v1/status", () => {
     );
   });
 
-  // Sem expect de propósito, para testar o CI.
-  test("responde à requisição", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
-
   test("conta as conexões abertas no banco", async () => {
     const before = (await getStatus()).dependencies.database;
     const extras = [1, 2, 3].map(() => new Client({ connectionString }));
