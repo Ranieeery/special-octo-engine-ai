@@ -23,6 +23,7 @@ export async function GET() {
 
   return Response.json({
     updated_at: new Date().toISOString(),
-    dependencies: { database: rows[0] },
+    // Versão errada de propósito, para testar o CI.
+    dependencies: { database: { ...rows[0], version: "18.0" } },
   });
 }
