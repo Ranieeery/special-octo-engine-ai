@@ -11,3 +11,13 @@ verdade, sem mocks.
   `baseUrl` e `databaseUrl` via `inject`.
 - Suba o banco antes de rodar `npm test`:
   `docker compose --env-file .env.development up -d --wait`
+
+## Fluxo de trabalho (GitHub Flow)
+
+Siga o GitHub Flow.
+
+- Sempre parta da `main` atualizada: `git checkout main && git pull`, e só
+  então crie a branch da mudança.
+- Faça as alterações na branch, abra um PR para a `main` e faça o merge por ele.
+- Depois do merge, apague a branch local e a remota:
+  `git branch -d <branch>` e `git push origin --delete <branch>`.
